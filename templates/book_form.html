@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{% if book %}Редактирование книги{% else %}Новая книга{% endif %} — Book Club{% endblock %}
+{% block content %}
+<h1>{% if book %}Редактирование книги{% else %}Новая книга{% endif %}</h1>
+
+<div class="form-card">
+  <form method="post">
+    <div class="form-row">
+      <label for="title">Название</label>
+      <input id="title" name="title" value="{{ book.title or '' }}" required>
+    </div>
+    <div class="form-row">
+      <label for="author_id">Автор</label>
+      <select id="author_id" name="author_id" required>
+        <option value="">— выберите автора —</option>
+        {% for author in authors %}
+        <option value="{{ author.id }}" {% if book and book.author_id == author.id %}selected{% endif %}>
+          {{ author.name }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="genre_id">Жанр</label>
+      <select id="genre_id" name="genre_id">
+        <option value="">— не указан —</option>
+        {% for genre in genres %}
+        <option value="{{ genre.id }}" {% if book and book.genre_id == genre.id %}selected{% endif %}>
+          {{ genre.title }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="year">Год издания</label>
+      <input id="year" name="year" type="number" min="0" max="2100" value="{{ book.year or '' }}">
+    </div>
+    <div class="form-row">
+      <label for="pages">Количество страниц</label>
+      <input id="pages" name="pages" type="number" min="1" value="{{ book.pages or '' }}">
+    </div>
+    <button class="btn btn-primary" type="submit">Сохранить</button>
+    <a class="btn" href="{{ url_for('books') }}">Отмена</a>
+  </form>
+</div>
+{% endblock %}

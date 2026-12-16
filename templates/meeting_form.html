@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{% if meeting %}Редактирование встречи{% else %}Новая встреча{% endif %} — Book Club{% endblock %}
+{% block content %}
+<h1>{% if meeting %}Редактирование встречи{% else %}Новая встреча{% endif %}</h1>
+
+<div class="form-card">
+  <form method="post">
+    <div class="form-row">
+      <label for="book_id">Обсуждаемая книга</label>
+      <select id="book_id" name="book_id" required>
+        <option value="">— выберите книгу —</option>
+        {% for book in books %}
+        <option value="{{ book.id }}" {% if meeting and meeting.book_id == book.id %}selected{% endif %}>
+          {{ book.title }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="venue_id">Место встречи</label>
+      <select id="venue_id" name="venue_id">
+        <option value="">— не указано —</option>
+        {% for venue in venues %}
+        <option value="{{ venue.id }}" {% if meeting and meeting.venue_id == venue.id %}selected{% endif %}>
+          {{ venue.title }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="held_on">Дата встречи</label>
+      <input id="held_on" name="held_on" type="date" value="{{ meeting.held_on or '' }}" required>
+    </div>
+    <div class="form-row">
+      <label for="notes">Заметки</label>
+      <textarea id="notes" name="notes">{{ meeting.notes or '' }}</textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">Сохранить</button>
+    <a class="btn" href="{{ url_for('meetings') }}">Отмена</a>
+  </form>
+</div>
+{% endblock %}

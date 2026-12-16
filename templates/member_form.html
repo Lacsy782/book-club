@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{% if member %}Редактирование участника{% else %}Новый участник{% endif %} — Book Club{% endblock %}
+{% block content %}
+<h1>{% if member %}Редактирование участника{% else %}Новый участник{% endif %}</h1>
+
+<div class="form-card">
+  <form method="post">
+    <div class="form-row">
+      <label for="name">Имя</label>
+      <input id="name" name="name" value="{{ member.name or '' }}" required>
+    </div>
+    <div class="form-row">
+      <label for="email">Электронная почта</label>
+      <input id="email" name="email" type="email" value="{{ member.email or '' }}" required>
+    </div>
+    <div class="form-row">
+      <label for="joined_on">Дата вступления</label>
+      <input id="joined_on" name="joined_on" type="date" value="{{ member.joined_on or '' }}">
+    </div>
+    <button class="btn btn-primary" type="submit">Сохранить</button>
+    <a class="btn" href="{{ url_for('members') }}">Отмена</a>
+  </form>
+</div>
+{% endblock %}

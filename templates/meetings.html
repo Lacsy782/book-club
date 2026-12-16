@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Встречи — Book Club{% endblock %}
+{% block content %}
+<h1>Встречи клуба</h1>
+
+<div class="toolbar">
+  <span class="muted">Всего: {{ meetings|length }}</span>
+  <a class="btn btn-primary" href="{{ url_for('meeting_add') }}">Добавить встречу</a>
+</div>
+
+<table>
+  <tr>
+    <th>Дата</th>
+    <th>Книга</th>
+    <th>Место</th>
+    <th>Участников</th>
+    <th>Заметки</th>
+    <th></th>
+  </tr>
+  {% for meeting in meetings %}
+  <tr>
+    <td><a href="{{ url_for('meeting_detail', meeting_id=meeting.id) }}">{{ meeting.held_on }}</a></td>
+    <td>{{ meeting.book }}</td>
+    <td>{{ meeting.venue or '—' }}</td>
+    <td>{{ meeting.attendees }}</td>
+    <td class="muted">{{ (meeting.notes or '')|truncate(40) }}</td>
+    <td class="actions">
+      <a class="btn" href="{{ url_for('meeting_edit', meeting_id=meeting.id) }}">Изменить</a>
+      <form method="post" action="{{ url_for('meeting_delete', meeting_id=meeting.id) }}">
+        <button class="btn btn-danger" type="submit">Удалить</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="muted">Встреч пока нет.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} — Book Club{% endblock %}
+{% block content %}
+<h1>{{ book.title }}</h1>
+<p class="muted">
+  Автор: {{ book.author_name }} · Жанр: {{ book.genre_title or '—' }} ·
+  Год: {{ book.year or '—' }} · Страниц: {{ book.pages or '—' }}
+</p>
+
+<div class="toolbar">
+  <a class="btn" href="{{ url_for('books') }}">← К списку книг</a>
+  <div class="actions">
+    <a class="btn" href="{{ url_for('book_edit', book_id=book.id) }}">Изменить</a>
+    <form method="post" action="{{ url_for('book_delete', book_id=book.id) }}">
+      <button class="btn btn-danger" type="submit">Удалить</button>
+    </form>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Рецензии</h2>
+  <table>
+    <tr>
+      <th>Участник</th>
+      <th>Оценка</th>
+      <th>Рецензия</th>
+      <th>Дата</th>
+      <th></th>
+    </tr>
+    {% for review in reviews %}
+    <tr>
+      <td>{{ review.member_name }}</td>
+      <td>{{ review.rating }}/5</td>
+      <td>{{ review.body or '—' }}</td>
+      <td>{{ review.created_on }}</td>
+      <td class="actions">
+        <form method="post" action="{{ url_for('review_delete', review_id=review.id) }}">
+          <input type="hidden" name="book_id" value="{{ book.id }}">
+          <button class="btn btn-danger" type="submit">Удалить</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="muted">Рецензий пока нет.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+
+<div class="section">
+  <h2>Добавить рецензию</h2>
+  <form class="form-card" method="post" action="{{ url_for('review_add', book_id=book.id) }}">
+    <div class="form-row">
+      <label for="member_id">Участник</label>
+      <select id="member_id" name="member_id" required>
+        <option value="">— выберите участника —</option>
+        {% for member in members %}
+        <option value="{{ member.id }}">{{ member.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="rating">Оценка</label>
+      <select id="rating" name="rating" required>
+        <option value="5">5 — отлично</option>
+        <option value="4">4 — хорошо</option>
+        <option value="3">3 — нормально</option>
+        <option value="2">2 — слабо</option>
+        <option value="1">1 — не понравилось</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="body">Текст рецензии</label>
+      <textarea id="body" name="body"></textarea>
+    </div>
+    <button class="btn btn-primary" type="submit">Добавить</button>
+  </form>
+</div>
+{% endblock %}

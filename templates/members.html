@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Участники — Book Club{% endblock %}
+{% block content %}
+<h1>Участники клуба</h1>
+
+<div class="toolbar">
+  <span class="muted">Всего: {{ members|length }}</span>
+  <a class="btn btn-primary" href="{{ url_for('member_add') }}">Добавить участника</a>
+</div>
+
+<table>
+  <tr>
+    <th>Имя</th>
+    <th>Электронная почта</th>
+    <th>В клубе с</th>
+    <th>Встреч</th>
+    <th>Рецензий</th>
+    <th></th>
+  </tr>
+  {% for member in members %}
+  <tr>
+    <td>{{ member.name }}</td>
+    <td>{{ member.email }}</td>
+    <td>{{ member.joined_on }}</td>
+    <td>{{ member.visits }}</td>
+    <td>{{ member.reviews }}</td>
+    <td class="actions">
+      <a class="btn" href="{{ url_for('member_edit', member_id=member.id) }}">Изменить</a>
+      <form method="post" action="{{ url_for('member_delete', member_id=member.id) }}">
+        <button class="btn btn-danger" type="submit">Удалить</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="muted">Участников пока нет.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
